@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Website</title>
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #d1346e, #7b45c7, #4b7ed9);
+            --secondary-gradient: linear-gradient(45deg, #40c4cc, #d1346e, #e06040);
+            --muted-gradient: linear-gradient(135deg, #b8306a, #6d3fb3, #3d6cc7);
+
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(20, 20, 20, 0.8);
+
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+
+            --neon-pink: #d1346e;
+            --neon-blue: #40c4cc;
+            --neon-purple: #7b45c7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(135deg,
+                    #0a0014 0%,
+                    #1a0a2e 25%,
+                    #16213e 50%,
+                    #0f3460 75%,
+                    #0a0014 100%),
+                radial-gradient(circle at top left, rgba(209, 52, 110, 0.25), transparent 50%),
+                radial-gradient(circle at bottom right, rgba(64, 196, 204, 0.25), transparent 50%);
+            z-index: -3;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(209, 52, 110, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(123, 69, 199, 0.15), transparent 40%);
+            z-index: -2;
+            animation: gradientShift 18s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                opacity: .5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .8;
+                transform: scale(1.1);
+            }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            color: var(--neon-purple);
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        ul li {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+
+        ul li::before {
+            content: "✦";
+            color: var(--neon-pink);
+            margin-right: 10px;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -150px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(64, 196, 204, 0.35),
+                    rgba(209, 52, 110, 0.15));
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-120vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 90px;
+            background: linear-gradient(var(--neon-blue), transparent);
+            opacity: .9;
+            animation: shoot 4s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translate(0, 0) rotate(45deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-600px, 600px) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 38px;
+
+            background: var(--primary-gradient);
+            color: #fff;
+
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+
+            border-radius: 60px;
+            text-decoration: none;
+
+            box-shadow:
+                0 0 15px rgba(209, 52, 110, 0.6),
+                0 0 30px rgba(123, 69, 199, 0.4);
+
+            z-index: 9999;
+            animation: floatBtn 3s ease-in-out infinite;
+            transition: all .35s ease;
+        }
+
+        .floating-btn:hover {
+            transform: translateX(-50%) scale(1.1);
+            background: var(--secondary-gradient);
+            box-shadow:
+                0 0 20px rgba(64, 196, 204, 0.8),
+                0 0 40px rgba(209, 52, 110, 0.6);
+        }
+
+        @keyframes floatBtn {
+            0% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .floating-btn {
+                font-size: .85rem;
+                padding: 12px 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BUBBLES -->
+    <div class="bubble" style="width:40px;height:40px;left:10%;animation-duration:12s;"></div>
+    <div class="bubble" style="width:60px;height:60px;left:30%;animation-duration:15s;"></div>
+    <div class="bubble" style="width:25px;height:25px;left:55%;animation-duration:10s;"></div>
+    <div class="bubble" style="width:80px;height:80px;left:75%;animation-duration:18s;"></div>
+    <div class="bubble" style="width:35px;height:35px;left:90%;animation-duration:14s;"></div>
+
+    <!-- SHOOTING STARS -->
+    <div class="star" style="top:10%;left:90%;animation-delay:0s;"></div>
+    <div class="star" style="top:30%;left:80%;animation-delay:2s;"></div>
+    <div class="star" style="top:50%;left:95%;animation-delay:4s;"></div>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <h2>Web Application</h2>
+        <p>
+            A web application is a software application that runs on a web server and is accessed through a web browser.
+            Unlike static websites, web applications allow users to interact with data, perform actions, and receive
+            dynamic results in real time. Examples include online banking systems, e-commerce platforms, learning
+            portals, and booking systems. Web applications are accessible from any device with internet access, making
+            them flexible, scalable, and cost-effective for businesses and users alike.
+        </p>
+
+        <h2>Key Features of Our Web Applications</h2>
+        <ul>
+            <li>User-Friendly Interface – Easy to navigate and use on all devices</li>
+            <li>Responsive Design – Works smoothly on desktops, tablets, and mobile phones</li>
+            <li>High Performance & Speed – Fast loading and efficient processing</li>
+            <li>Secure Data Handling – Protects user information with strong security measures</li>
+            <li>Scalable Architecture – Grows easily as your business expands</li>
+            <li>Easy Integration – Connects seamlessly with databases, APIs, and third-party tools</li>
+        </ul>
+
+        <h2>Why They Are Important</h2>
+        <p>
+            Web applications are important because they improve efficiency, accessibility, and user engagement. They
+            allow businesses to automate processes, provide services in real time, and reach users on any device without
+            requiring installations. Well-designed web applications also enhance security, support scalability as
+            businesses grow, and help organizations deliver faster, more reliable, and more cost-effective digital
+            solutions.
+        </p>
+
+        <h2>How Web Applications Help Businesses</h2>
+        <p>
+            Web applications help businesses streamline operations, improve customer engagement, and increase
+            productivity. They enable companies to automate tasks, manage data efficiently, and provide services online
+            in real time. Web applications also allow businesses to scale easily, reduce operational costs, and gain
+            valuable insights through data analytics, helping them make better decisions and grow sustainably.
+        </p>
+
+        <h2>Pricing: R8,000 – R10,000</h2>
+        <p>
+            The cost of a web application depends on the complexity, features, and level of customization required.
+            Our pricing ranges from <strong>R8,000 to R10,000</strong> to ensure affordability while delivering a
+            secure, scalable, and high-performance solution.
+        </p>
+        <ul>
+            <li><strong>R8,000:</strong> Basic web application with essential features, standard UI design, and core
+                functionality</li>
+            <li><strong>R9,000:</strong> Enhanced functionality including user authentication, database integration, and
+                improved UI/UX</li>
+            <li><strong>R10,000:</strong> Advanced web application with custom features, API integrations, higher
+                security, and scalability support</li>
+        </ul>
+        <p>
+            This pricing reflects development time, technical expertise, security implementation, and long-term
+            maintainability, ensuring your web application is reliable, efficient, and ready to grow with your business.
+        </p>
+    </div>
+
+
+    <a href="index.html" class="floating-btn">Back to Our Main Page</a>
+
+</body>
+
+</html>

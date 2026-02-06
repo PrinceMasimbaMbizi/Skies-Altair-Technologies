@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Website</title>
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #d1346e, #7b45c7, #4b7ed9);
+            --secondary-gradient: linear-gradient(45deg, #40c4cc, #d1346e, #e06040);
+            --muted-gradient: linear-gradient(135deg, #b8306a, #6d3fb3, #3d6cc7);
+
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(20, 20, 20, 0.8);
+
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+
+            --neon-pink: #d1346e;
+            --neon-blue: #40c4cc;
+            --neon-purple: #7b45c7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(135deg,
+                    #0a0014 0%,
+                    #1a0a2e 25%,
+                    #16213e 50%,
+                    #0f3460 75%,
+                    #0a0014 100%),
+                radial-gradient(circle at top left, rgba(209, 52, 110, 0.25), transparent 50%),
+                radial-gradient(circle at bottom right, rgba(64, 196, 204, 0.25), transparent 50%);
+            z-index: -3;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(209, 52, 110, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(123, 69, 199, 0.15), transparent 40%);
+            z-index: -2;
+            animation: gradientShift 18s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                opacity: .5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .8;
+                transform: scale(1.1);
+            }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            color: var(--neon-purple);
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        ul li {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+
+        ul li::before {
+            content: "✦";
+            color: var(--neon-pink);
+            margin-right: 10px;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -150px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(64, 196, 204, 0.35),
+                    rgba(209, 52, 110, 0.15));
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-120vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 90px;
+            background: linear-gradient(var(--neon-blue), transparent);
+            opacity: .9;
+            animation: shoot 4s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translate(0, 0) rotate(45deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-600px, 600px) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 38px;
+
+            background: var(--primary-gradient);
+            color: #fff;
+
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+
+            border-radius: 60px;
+            text-decoration: none;
+
+            box-shadow:
+                0 0 15px rgba(209, 52, 110, 0.6),
+                0 0 30px rgba(123, 69, 199, 0.4);
+
+            z-index: 9999;
+            animation: floatBtn 3s ease-in-out infinite;
+            transition: all .35s ease;
+        }
+
+        .floating-btn:hover {
+            transform: translateX(-50%) scale(1.1);
+            background: var(--secondary-gradient);
+            box-shadow:
+                0 0 20px rgba(64, 196, 204, 0.8),
+                0 0 40px rgba(209, 52, 110, 0.6);
+        }
+
+        @keyframes floatBtn {
+            0% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .floating-btn {
+                font-size: .85rem;
+                padding: 12px 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BUBBLES -->
+    <div class="bubble" style="width:40px;height:40px;left:10%;animation-duration:12s;"></div>
+    <div class="bubble" style="width:60px;height:60px;left:30%;animation-duration:15s;"></div>
+    <div class="bubble" style="width:25px;height:25px;left:55%;animation-duration:10s;"></div>
+    <div class="bubble" style="width:80px;height:80px;left:75%;animation-duration:18s;"></div>
+    <div class="bubble" style="width:35px;height:35px;left:90%;animation-duration:14s;"></div>
+
+    <!-- SHOOTING STARS -->
+    <div class="star" style="top:10%;left:90%;animation-delay:0s;"></div>
+    <div class="star" style="top:30%;left:80%;animation-delay:2s;"></div>
+    <div class="star" style="top:50%;left:95%;animation-delay:4s;"></div>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <div class="container">
+            <h2>Standard Managed Cloud</h2>
+            <p>
+                <b>Standard Managed Cloud</b> is a reliable and cost-effective cloud service where essential
+                infrastructure
+                management, monitoring, and maintenance are handled by professionals. It is ideal for small to medium
+                businesses
+                that need a stable, secure, and managed cloud environment without the complexity of running cloud
+                systems
+                themselves. This service ensures dependable performance, basic security, and ongoing support to keep
+                websites
+                and applications running smoothly.
+            </p>
+
+            <h2>Advantages of Standard Managed Cloud</h2>
+            <ul>
+                <li>Basic Security Protection – Standard safeguards to protect data and systems</li>
+                <li>Cost-Effective Solution – Affordable managed cloud option for growing businesses</li>
+                <li>Scalability Support – Resources can be adjusted as business needs evolve</li>
+                <li>Ongoing Monitoring & Support – Ensures systems remain online and operational</li>
+                <li>Lower IT Management Effort – Core cloud operations are handled by experts</li>
+                <li>Reliable Performance – Stable and consistent cloud environment</li>
+            </ul>
+
+            <h2>What Comes with a Standard Managed Cloud</h2>
+            <ul>
+                <li>Infrastructure Management – Setup, configuration, and maintenance of cloud servers</li>
+                <li>Basic Monitoring – Continuous monitoring of system availability and uptime</li>
+                <li>Regular Backups – Scheduled backups for essential data protection</li>
+                <li>Security Management – Standard firewalls and routine security updates</li>
+                <li>Patch & Update Management – Essential operating system and software updates</li>
+                <li>Technical Support – Assistance for troubleshooting and basic cloud issues</li>
+            </ul>
+
+            <h2>Pricing: R1,500 – R2,500</h2>
+            <p>
+                The pricing for Standard Managed Cloud varies based on resource usage, support level, and backup
+                requirements.
+                Our packages range from <strong>R1,500 to R2,500</strong> to provide affordable, professionally managed
+                cloud
+                services for businesses at different stages.
+            </p>
+            <ul>
+                <li><strong>R1,500:</strong> Entry-level managed cloud with basic monitoring, backups, and security</li>
+                <li><strong>R2,000:</strong> Enhanced stability, improved monitoring, and stronger security controls
+                </li>
+                <li><strong>R2,500:</strong> Full standard managed cloud with better performance, frequent backups, and
+                    priority
+                    support</li>
+            </ul>
+            <p>
+                The price difference reflects the scale of cloud resources, frequency of backups, security depth, and
+                level of
+                ongoing support required to maintain a reliable and secure cloud environment.
+            </p>
+        </div>
+
+
+        <a href="index.html" class="floating-btn">Back to Our Main Page</a>
+
+</body>
+
+</html>

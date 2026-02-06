@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skies Altair </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <link href="tooplate-nexus-brew.css" rel="stylesheet">
+
+
+    <style>
+        /* CONTACT INFO WRAPPER */
+        .contact-info {
+            max-width: 520px;
+            width: 100%;
+            padding: 30px 25px;
+            background: linear-gradient(145deg, #2a003d, #1a002b);
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgba(181, 108, 255, 0.25);
+            color: #f3e8ff;
+        }
+
+        /* TITLE */
+        .contact-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #c77dff;
+            text-align: center;
+        }
+
+        /* INFO ITEM */
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(199, 125, 255, 0.15);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ICON */
+        .info-icon {
+            min-width: 42px;
+            height: 42px;
+            background: rgba(181, 108, 255, 0.2);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.1rem;
+        }
+
+        /* TEXT */
+        .info-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #eadcff;
+        }
+
+        .info-text strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* SOCIAL LINKS */
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #b56cff, #7a2cff);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(181, 108, 255, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 25px rgba(181, 108, 255, 0.9);
+        }
+
+        /* RESPONSIVE ADJUSTMENTS */
+        @media (max-width: 768px) {
+            .contact-info {
+                padding: 25px 20px;
+            }
+
+            .contact-info h3 {
+                font-size: 1.4rem;
+            }
+
+            .info-text {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info-item {
+                gap: 10px;
+            }
+
+            .info-icon {
+                min-width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+
+            .social-link {
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+
+
+
+        .floating-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 14px 34px;
+            background: linear-gradient(135deg, #b56cff, #7a2cff);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(181, 108, 255, 0.6);
+            z-index: 9999;
+            animation: floatBtn 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .floating-btn:hover {
+            transform: translateX(-50%) scale(1.08);
+            box-shadow: 0 0 30px rgba(181, 108, 255, 0.9);
+            background: linear-gradient(135deg, #c77dff, #9d4edd);
+        }
+
+        @keyframes floatBtn {
+            0% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .floating-btn {
+                font-size: 0.9rem;
+                padding: 12px 26px;
+            }
+        }
+    </style>
+
+
+
+</head>
+
+<body> <!-- Static patterns -->
+    <div class="static-pattern"></div>
+    <div class="hex-pattern"></div> <!-- Animated background shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+    </div> <!-- Grid overlay -->
+    <div class="grid-overlay"></div> <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Skies Altair Technologies</div>
+            <div class="menu-toggle" onclick="toggleMenu()"> <span></span> <span></span> <span></span> </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#menu" class="nav-link">Services</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav> <!-- Home Section -->
+    <section id="home">
+        <h1 class="hero-title">Skies Altair </h1>
+        <p class="hero-subtitle">Where Intelligence Meets Design.</p>
+        <div class="hero-buttons"> <a href="#menu" class="cta-button">Explore Our Services</a> <a href="#specialty"
+                class="cta-button cta-secondary">View Our Packages</a> </div>
+    </section> <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="glitch">Services</h2>
+        <div class="menu-container">
+            <div class="menu-category">
+                <h3>Websites Development </h3>
+                <ul class="menu-list">
+                    <li> <a href="first_price.html"> <span class="menu-item-name">AI-Powered Website</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="second_price.html"> <span class="menu-item-name">Web Application</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="third_price.html"> <span class="menu-item-name">E-Commerce Website</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="fourth_price.html"> <span class="menu-item-name">Content Website</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="fifty_price.html"> <span class="menu-item-name">Personal Brand Website</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href="sixth_price.html"> <span class="menu-item-name">Company Website</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="seventh_price.html"> <span class="menu-item-name">Landing Page Website</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                </ul>
+            </div>
+            <div class="menu-category">
+                <h3>Cloud Hosting & Maintenance</h3>
+                <ul class="menu-list">
+                    <li> <a href="one_price.html"> <span class="menu-item-name">Premium Managed Cloud</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href="two_price.html"> <span class="menu-item-name">Advanced Managed Cloud</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href="three_prices.html"> <span class="menu-item-name">Standard Managed Cloud</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="four_price.html"> <span class="menu-item-name">Basic Managed Cloud</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="five_price.html"> <span class="menu-item-name">Shared Hosting</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="six_price.html"> <span class="menu-item-name">Cloud Hosting</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href="seven_price.html"> <span class="menu-item-name">Dedicated Server</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                </ul>
+            </div>
+
+            <!-- try -->
+
+    </section> <!-- Specialty Section -->
+    <section id="more_services ">
+        <h2 class="glitch">Installation and Graphic Designing</h2>
+        <div class="specialty-grid">
+            <div class="specialty-card">
+
+                <h3>Chatbot Installation</h3>
+                <ul class="menu-list">
+                    <li> <a href=""> <span class="menu-item-name">🤖 Smart Chatbot Integration</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🤖 AI Chat Assistant Setup </span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🤖 Website Chat Automation</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🤖 24/7 Customer Chat System</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                </ul>
+
+            </div>
+            <div class="specialty-card">
+                <h3>Graphic Designing</h3>
+
+                <ul class="menu-list">
+                    <li> <a href=""> <span class="menu-item-name">🎨 Creative Graphic Design</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🎨 Brand Visual Design</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🎨 Digital Graphics & Branding</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🎨 Professional Design Services</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                </ul>
+            </div>
+            <div class="specialty-card">
+                <h3>Social Media Link </h3>
+                <ul class="menu-list">
+                    <li> <a href=""> <span class="menu-item-name">🔗 Social Media Integration</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🔗 Social Platform Connectivity</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🔗 Social Links Setup</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">🔗 Website Social Media Linking</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                </ul>
+            </div>
+            <div class="specialty-card">
+                <h3>Contact Form</Form>
+                </h3>
+                <ul class="menu-list">
+                    <li> <a href=""> <span class="menu-item-name">📩 Customer Contact Form Setup</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">📩 Lead Capture Form</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">📩 Enquiry Form Integration</span>
+                            <span class="menu-item-price"></span> </a> </li>
+                    <li> <a href=""> <span class="menu-item-name">📩 Website Contact System</span> <span
+                                class="menu-item-price"></span> </a> </li>
+                </ul>
+                </p>
+            </div>
+        </div>
+
+        <!-- end try -->
+
+    </section> <!-- Specialty Section -->
+    <section id="specialty">
+        <h2 class="glitch">Packages</h2>
+        <div class="specialty-grid">
+            <div class="specialty-card">
+                <div class="specialty-badge">Premium</div>
+                <div class="specialty-icon">🏆</div>
+                <h3> Package 1 – Premium</h3>
+                <p>
+
+                    <b>
+                        Website Development
+                    </b> <br> <br>
+                    <b>
+                        Logo Design
+                    </b> <br> <br>
+                    <b>
+                        SEO Optimization
+                    </b> <br> <br>
+                    <b>
+                        10 Advertising Posters
+                    </b> <br> <br>
+                    <b>
+                        Social Media Setup
+                    </b> <br> <br>
+                    <b>
+                        Chatbot Installation
+                    </b> <br> <br>
+                    <b>
+                        Contact Form + WhatsApp Button
+                    </b> <br> <br>
+                    <b>
+                        👉 Best for businesses that want everything done professionally.
+                    </b>
+
+                </p>
+            </div>
+            <div class="specialty-card">
+                <div class="specialty-badge">Pro</div>
+                <div class="specialty-icon">⭐ </div>
+                <h3>Package 2 – Professional</h3>
+                <p>
+
+                    <b>
+                        Website Development
+                    </b> <br> <br>
+                    <b>
+                        Logo Design
+                    </b> <br> <br>
+                    <b>
+                        SEO Optimization
+                    </b> <br> <br>
+                    <b>
+                        6 Advertising Posters
+                    </b> <br> <br>
+                    <b>
+                        Social Media Setup
+                    </b> <br> <br>
+                    <b>
+                        Hosting Setup
+                    </b> <br> <br>
+                    <b>
+                        Contact Form
+                    </b> <br> <br>
+                    <b>
+                        👉 Ideal for growing businesses that don’t need a chatbot yet.
+                    </b>
+
+                </p>
+            </div>
+            <div class="specialty-card">
+                <div class="specialty-badge"> Standard</div>
+                <div class="specialty-icon">🔹</div>
+                <h3>Package 3 – Standard</h3>
+                <p>
+
+                    <b>
+                        Website Development
+                    </b> <br> <br>
+                    <b>
+                        Logo Design
+                    </b> <br> <br>
+                    <b>
+                        Social Media Links
+                    </b> <br> <br>
+
+                    <b>
+                        Hosting Setup
+                    </b> <br> <br>
+                    <b>
+
+                        4 Advertising Posters
+                    </b> <br> <br>
+                    <b>
+                        Mobile-friendly design
+                    </b> <br> <br>
+
+                    <b>
+                        👉 Good for small businesses getting online.
+                    </b>
+
+                </p>
+            </div>
+            <div class="specialty-card">
+                <div class="specialty-badge">Basic</div>
+                <div class="specialty-icon">🔹 </div>
+                <h3> Package 3 – Standard</h3>
+                <p>
+
+                    <b>
+                        Website Development
+                    </b> <br> <br>
+                    <b>
+                        Logo Design
+                    </b> <br> <br>
+                    <b>
+                        Contact Details Page
+                    </b> <br> <br>
+
+                    <b>
+                        Hosting Setup
+                    </b> <br> <br>
+                    <b>
+
+                        2 Advertising Posters
+                    </b> <br> <br>
+                    <b>
+                        Mobile-friendly design
+                    </b> <br> <br>
+
+                    <b>
+                        👉 Good for small businesses getting online.
+                    </b>
+
+                </p>
+            </div>
+        </div>
+    </section> <!-- About Section -->
+    <section id="about">
+        <h2 class="glitch">ABOUT US</h2>
+
+
+        <div class="about-tabs"> <button class="tab-button active" onclick="showTab('story')">Our Story</button>
+            <button class="tab-button" onclick="showTab('mission')">Mission</button>
+
+            <button class="tab-button" onclick="showTab('technology')">Technology</button>
+        </div>
+        <div id="story" class="tab-content active">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Commitment</h3>
+                    <p> We are a dedicated web development and hosting partner committed to helping your
+                        business
+                        succeed online with confidence. We don’t just build websites we create digital
+                        experiences that
+                        reflect your brand, engage your audience, and support your growth. By combining modern
+                        design,
+                        clean and reliable code, and fast, secure hosting, we ensure your website is always
+                        professional, responsive, and available when your customers need it. Every project we
+                        take on is
+                        guided by your goals, your vision, and your success, because we believe your website
+                        should work
+                        as hard as you do. With transparent communication, dependable support, and solutions
+                        built for
+                        the long term, we’re here to make your online journey simple, secure, and truly
+                        impactful.</p>
+                </div>
+                <div class="about-image"> <img src="images/pakata-goh-EJMTKCZ00I0-unsplash.jpg"
+                        alt="Skies Altair office. Please reload"> </div>
+            </div>
+        </div>
+        <div id="mission" class="tab-content">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Professional & Trust-Building</h3>
+                    <p>Our mission is to empower businesses with reliable, secure, and high-performing web
+                        solutions
+                        that strengthen their online presence, build credibility, and support long-term growth.
+                    </p> <br>
+                    <h3>Customer-Centric & Emotional</h3>
+                    <p>Our mission is to help businesses succeed online by delivering websites and hosting
+                        solutions
+                        they can trust — designed with care, built for performance, and supported with genuine
+                        commitment.</p> <br>
+                    <h3>Modern & Growth-Driven</h3>
+                    <p>Our mission is to create powerful digital experiences through innovative web development
+                        and
+                        dependable hosting that drive growth, engagement, and lasting success for our clients.
+                    </p> <br>
+                    <h3>Simple & Clear (Highly Recommended)</h3>
+                    <p>Our mission is to help businesses succeed online by delivering websites and hosting
+                        solutions
+                        they can trust — designed with care, built for performance, and supported with genuine
+                        commitment.</p>
+                </div>
+                <div class="about-image"> <img src="images/michael-baccin-XopauR-Nagk-unsplash.jpg"
+                        alt="Image Processing"> </div>
+            </div>
+        </div>
+        <div id="technology" class="tab-content">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Technologies We Use</h3>
+                    <p>We work with modern, industry-proven technologies to build websites that are fast,
+                        secure, and
+                        scalable. Our technology stack is carefully chosen to ensure performance, reliability,
+                        and
+                        flexibility, allowing us to create solutions that meet today’s needs while remaining
+                        ready for
+                        future growth. From responsive front-end frameworks and robust back-end systems to
+                        secure
+                        hosting environments and performance-optimized servers, every technology we use supports
+                        stability, speed, and user experience. We continuously adapt and evolve our tools to
+                        stay
+                        aligned with best practices, ensuring our clients benefit from the latest advancements
+                        in web
+                        development and hosting.</p>
+                </div>
+                <div class="about-image"> <img src="images/ferenc-almasi-eYpcLDXHVb0-unsplash.jpg"
+                        alt="Skies Altair technology. Please reload"> </div>
+            </div>
+        </div>
+
+        <br>
+        <div class="contact-info">
+            <h3>Connect With Us</h3>
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-text"> <strong>Location</strong><br> Soho Lof, Beverley AH, Sandton,
+                    Johannesburg,
+                    Gauteng, South Africa </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div class="info-text"> <strong>Phone</strong><br> +27 74 331 1202 </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">✉️</div>
+                <div class="info-text"> <strong>Email</strong><br> skiesaltairtechnologies<br>main@hotmail.com
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🕐</div>
+                <div class="info-text"> <strong>Hours</strong><br> Mon-Fri: 9:00 AM - 5:00 PM<br> Sat-Sun: 9:00
+                    AM
+                    - 1:00 PM </div>
+            </div>
+            <div class="social-links"> <a href="https://www.facebook.com/share/1APrwKAhq5/" class="social-link">f</a> <a
+                    href="https://www.instagram.com/skies_altair_technologies?igsh=cDY3NGh0ajloNm55"
+                    class="social-link">i</a> <a
+                    href="https://skiesaltair.s3.eu-north-1.amazonaws.com/Company/index.html" class="social-link">g</a>
+            </div>
+        </div>
+        </div>
+
+    </section> <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="glitch">CONTACT</h2>
+        <div class="contact-container">
+            <div class="contact-form">
+                <form onsubmit="sendEmail(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Transmission</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Email Us</button>
+                </form>
+            </div>
+        </div>
+
+    </section> <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links"> <a href="#privacy">Privacy Policy</a> <a href="#terms">Terms of Service</a> <a
+                    href="#careers">Careers</a> </div>
+            <div class="copyright"> © 2026 Skies Altair. All rights reserved. | Powered by kingz investments <br>
+                Design: <a href="https://www.tooplate.com" target="_blank" rel="nofollow noopener">Tooplate</a> </div>
+        </div>
+    </footer>
+
+    <script src="tooplate-nexus-scripts.js"></script>
+    <script src="//code.tidio.co/o2vdo1rjcqen1awdkzxgztzke5tgungf.js" async></script>
+    <div id='tawk_69625d4ec71c871983388fe5'></div>
+
+    <!--Start of Tawk.to Script
+    <script
+        type="text/javascript"> var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date(); Tawk_API.embedded = 'tawk_69625d4ec71c871983388fe5'; (function () { var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0]; s1.async = true; s1.src = 'https://embed.tawk.to/69625d4ec71c871983388fe5/1jek4ro9u'; s1.charset = 'UTF-8'; s1.setAttribute('crossorigin', '*'); s0.parentNode.insertBefore(s1, s0); })(); </script>
+    End of Tawk.to Script-->
+
+    <a href="#menu" class="floating-btn">Services</a>
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active state from all buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+
+            // Activate clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+
+    <script>
+        function sendEmail(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const message = document.getElementById("message").value;
+
+            const subject = encodeURIComponent("Website Contact Form");
+            const body = encodeURIComponent(
+                `Full Name: ${name}\n` +
+                `Email: ${email}\n\n` +
+                `Message:\n${message}`
+            );
+
+            window.location.href =
+                `mailto:skiesaltairtechnologiesmain@hotmail.com?subject=${subject}&body=${body}`;
+        }
+    </script>
+
+
+</body>
+
+</html>

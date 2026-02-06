@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Website</title>
+
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #d1346e, #7b45c7, #4b7ed9);
+            --secondary-gradient: linear-gradient(45deg, #40c4cc, #d1346e, #e06040);
+            --muted-gradient: linear-gradient(135deg, #b8306a, #6d3fb3, #3d6cc7);
+
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(20, 20, 20, 0.8);
+
+            --text-primary: #ffffff;
+            --text-secondary: #ffffff;
+
+            --neon-pink: #d1346e;
+            --neon-blue: #40c4cc;
+            --neon-purple: #7b45c7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(135deg,
+                    #0a0014 0%,
+                    #1a0a2e 25%,
+                    #16213e 50%,
+                    #0f3460 75%,
+                    #0a0014 100%),
+                radial-gradient(circle at top left, rgba(209, 52, 110, 0.25), transparent 50%),
+                radial-gradient(circle at bottom right, rgba(64, 196, 204, 0.25), transparent 50%);
+            z-index: -3;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(209, 52, 110, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(123, 69, 199, 0.15), transparent 40%);
+            z-index: -2;
+            animation: gradientShift 18s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                opacity: .5;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: .8;
+                transform: scale(1.1);
+            }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            color: var(--neon-purple);
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        ul li {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+
+        ul li::before {
+            content: "✦";
+            color: var(--neon-pink);
+            margin-right: 10px;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -150px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(64, 196, 204, 0.35),
+                    rgba(209, 52, 110, 0.15));
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-120vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 90px;
+            background: linear-gradient(var(--neon-blue), transparent);
+            opacity: .9;
+            animation: shoot 4s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translate(0, 0) rotate(45deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-600px, 600px) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 38px;
+
+            background: var(--primary-gradient);
+            color: #fff;
+
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+
+            border-radius: 60px;
+            text-decoration: none;
+
+            box-shadow:
+                0 0 15px rgba(209, 52, 110, 0.6),
+                0 0 30px rgba(123, 69, 199, 0.4);
+
+            z-index: 9999;
+            animation: floatBtn 3s ease-in-out infinite;
+            transition: all .35s ease;
+        }
+
+        .floating-btn:hover {
+            transform: translateX(-50%) scale(1.1);
+            background: var(--secondary-gradient);
+            box-shadow:
+                0 0 20px rgba(64, 196, 204, 0.8),
+                0 0 40px rgba(209, 52, 110, 0.6);
+        }
+
+        @keyframes floatBtn {
+            0% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .floating-btn {
+                font-size: .85rem;
+                padding: 12px 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BUBBLES -->
+    <div class="bubble" style="width:40px;height:40px;left:10%;animation-duration:12s;"></div>
+    <div class="bubble" style="width:60px;height:60px;left:30%;animation-duration:15s;"></div>
+    <div class="bubble" style="width:25px;height:25px;left:55%;animation-duration:10s;"></div>
+    <div class="bubble" style="width:80px;height:80px;left:75%;animation-duration:18s;"></div>
+    <div class="bubble" style="width:35px;height:35px;left:90%;animation-duration:14s;"></div>
+
+    <!-- SHOOTING STARS -->
+    <div class="star" style="top:10%;left:90%;animation-delay:0s;"></div>
+    <div class="star" style="top:30%;left:80%;animation-delay:2s;"></div>
+    <div class="star" style="top:50%;left:95%;animation-delay:4s;"></div>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <div class="container">
+            <h2>Dedicated Server</h2>
+            <p>
+                A Dedicated Server is a hosting solution where an entire physical server is reserved exclusively for one
+                client. All server resources—CPU, RAM, storage, and bandwidth—are dedicated to a single website or
+                application, ensuring maximum performance, security, and control. Dedicated servers are ideal for
+                high-traffic websites, large applications, and businesses that require advanced customization, strong
+                security, and consistent reliability.
+            </p>
+
+            <h2>Price Range</h2>
+            <p>
+                <b>R3,000 – R10,000+ per month</b><br>
+                The price of a dedicated server depends on the server specifications, such as CPU type, RAM size,
+                storage type (HDD vs SSD/NVMe), bandwidth, and additional services like managed support or advanced
+                security.
+                Lower-tier servers (around R3,000/month) are suitable for small to medium businesses with moderate
+                traffic, while high-end servers (up to R10,000+ per month) provide powerful hardware, enhanced security,
+                and full customization for enterprises, high-traffic platforms, or resource-intensive applications.
+            </p>
+
+            <h2>What Dedicated Server Actually Includes</h2>
+            <ul>
+                <li>Exclusive Physical Server – Full server resources dedicated to one client</li>
+                <li>High-Performance Hardware – Powerful CPU, large RAM, and fast storage (SSD/NVMe)</li>
+                <li>Full Root / Admin Access – Complete control over server configuration</li>
+                <li>Advanced Security Options – Firewalls, DDoS protection, and access controls</li>
+                <li>Data Backup & Recovery Options – Configurable backup solutions</li>
+                <li>Monitoring & Support – Hardware monitoring and technical assistance</li>
+            </ul>
+
+            <h2>Why Dedicated Servers are Important</h2>
+            <p>
+                Dedicated servers are important because they provide maximum performance, reliability, and control for
+                businesses that require high-capacity hosting.
+                With dedicated resources, organizations can handle large amounts of traffic, run complex applications,
+                implement custom configurations, and maintain strong security without sharing server resources with
+                others.
+                This ensures optimal speed, uptime, and stability for mission-critical websites and applications.
+            </p>
+        </div>
+
+
+        <a href="index.html" class="floating-btn">Back to Our Main Page</a>
+
+</body>
+
+</html>
